@@ -1,0 +1,41 @@
+# Creator & B2B Intelligence Apify Actors + Remote MCP Servers
+
+> Four cookie-free, HTTP-first Apify Actors and Streamable HTTP `/mcp` servers for B2B lead generation, Creator Economy revenue intelligence, and AI/RAG pipelines.
+
+Hub Repository: https://github.com/AjengAyu89/creator-b2b-mcp-scrapers
+Landing Page: https://ajengayu89.github.io/creator-b2b-mcp-scrapers/
+
+## 1. Substack Newsletters, Posts & Sponsorship Leads Scraper
+- Store: https://apify.com/ajengayu89/substack-intelligence-scraper
+- MCP Endpoint: https://ajengayu89--substack-intelligence-scraper.apify.actor/mcp
+- Pricing: $1.50 / 1,000 items ($0.005 start, platform usage included)
+- Use cases: Substack to clean RAG Markdown (`bodyMarkdown`), custom domains (`lennysnewsletter.com`), `outboundDomains` brand sponsor tracking, `/about` sponsorship emails.
+- MCP tools: `search_substack_publications`, `get_substack_posts`, `extract_substack_sponsors`
+
+## 2. Product Hunt Launches, Makers & Startup Leads Scraper
+- Store: https://apify.com/ajengayu89/producthunt-intelligence-scraper
+- MCP Endpoint: https://ajengayu89--producthunt-intelligence-scraper.apify.actor/mcp
+- Pricing: $2.50 / 1,000 items + $0.50 / 1,000 `startup-contact-enriched` (charged only when new contacts are discovered)
+- Use cases: Daily/weekly/monthly Product Hunt leaderboards, `tractionScore`, `outreachReady`, 301-resolved `websiteUrl`, 1-hop founder/team emails & socials.
+- MCP tools: `get_producthunt_leaderboard`, `analyze_producthunt_launch`, `find_startup_leads`
+
+## 3. Patreon Creator, Posts & Revenue Intelligence Scraper
+- Store: https://apify.com/ajengayu89/patreon-intelligence-scraper
+- MCP Endpoint: https://ajengayu89--patreon-intelligence-scraper.apify.actor/mcp
+- Pricing: $3.50 / 1,000 items ($0.005 start, platform usage included)
+- Use cases: Creator profiles, membership tiers, `estimatedMonthlyRevenueUsd`, `paidConversionRate`, `postsPerMonth`, public posts, sponsorship contacts.
+- MCP tools: `find_patreon_creators`, `analyze_creator_revenue`, `get_creator_posts`
+
+## 4. Skool Intelligence Scraper
+- Store: https://apify.com/ajengayu89/skool-intelligence-scraper
+- MCP Endpoint: https://ajengayu89--skool-intelligence-scraper.apify.actor/mcp
+- Pricing: $2.00 / 1,000 items + $0.50 / 1,000 `website-contact-enriched`
+- Use cases: Skool communities, `monthlyPriceUsd`, `estimatedMrrMin`, member counts, 1-hop enriched B2B owner contacts.
+- MCP tools: `search_skool_communities`, `get_skool_community_details`, `extract_skool_leads`
+
+## Guides & n8n Templates
+- Substack RAG Guide: https://github.com/AjengAyu89/creator-b2b-mcp-scrapers/blob/main/docs/guides/substack-markdown-rag-api.md
+- Product Hunt n8n Guide: https://github.com/AjengAyu89/creator-b2b-mcp-scrapers/blob/main/docs/guides/product-hunt-daily-startup-leads.md
+- Skool & Patreon Guide: https://github.com/AjengAyu89/creator-b2b-mcp-scrapers/blob/main/docs/guides/skool-patreon-creator-leads.md
+- n8n Product Hunt JSON: https://github.com/AjengAyu89/creator-b2b-mcp-scrapers/blob/main/n8n-workflows/producthunt-daily-startup-leads-to-sheets.json
+- n8n Substack JSON: https://github.com/AjengAyu89/creator-b2b-mcp-scrapers/blob/main/n8n-workflows/substack-rag-and-sponsor-tracker.json

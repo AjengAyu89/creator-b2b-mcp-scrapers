@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTTP-First Apify Scrapers &amp; MCP Servers | Product Hunt, Substack, Patreon &amp; Skool</title>
+  <meta name="description" content="Cookie-free, HTTP-first Apify Scrapers and Streamable HTTP MCP Servers for Substack to Markdown scraper API, Product Hunt startup leads scraper, Patreon revenue scraper, and Skool community scraper API." />
+  <meta name="keywords" content="Substack to Markdown scraper API, Product Hunt startup leads scraper, Patreon revenue scraper, Skool community scraper API, Apify MCP server, n8n lead generation" />
+  <link rel="canonical" href="https://ajengayu89.github.io/creator-b2b-mcp-scrapers/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HTTP-First Apify Scrapers &amp; MCP Servers for B2B Leads &amp; AI/RAG" />
+  <meta property="og:description" content="4 cookie-free Apify Actors + Standby MCP Servers for Product Hunt, Substack, Patreon, and Skool with Incremental Delta Mode and n8n templates." />
+  <meta property="og:url" content="https://ajengayu89.github.io/creator-b2b-mcp-scrapers/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Creator & B2B Intelligence Apify MCP Suite",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud",
+    "url": "https://ajengayu89.github.io/creator-b2b-mcp-scrapers/",
+    "author": {
+      "@type": "Person",
+      "name": "AjengAyu89",
+      "url": "https://github.com/AjengAyu89"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "1.50",
+      "priceCurrency": "USD",
+      "description": "Pay-Per-Event starting at $1.50 per 1,000 items (platform usage included)"
+    },
+    "keywords": "Substack to Markdown scraper API, Product Hunt startup leads scraper, Patreon revenue scraper, Skool community scraper API, Apify MCP server"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #16110e;
+      --surface: #1f1915;
+      --surface-2: #27201b;
+      --border: rgba(212, 175, 55, 0.2);
+      --text: #f5efe8;
+      --muted: #b7aba0;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 36px;
+      margin-bottom: 44px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #16110e;
+      border-color: var(--gold);
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+
+    h2 {
+      font-size: 22px;
+      margin: 48px 0 18px;
+      letter-spacing: -0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .price {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--gold);
+      margin-top: 8px;
+    }
+    .mcp-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+      word-break: break-all;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .copy-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--gold);
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--gold-soft); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--gold);
+      font-weight: 600;
+      background: var(--surface-2);
+    }
+    tr:last-child td { border-bottom: none; }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.55;
+      color: #efe6dc;
+    }
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">HTTP-FIRST · COOKIE-FREE · STREAMABLE HTTP /mcp</span>
+      <h1>Apify Scrapers &amp; MCP Servers for B2B Leads, Creator Revenue &amp; AI/RAG</h1>
+      <p class="lead">
+        Four low-RAM, HTTP-first Apify Actors and Standby MCP Servers for <strong>Substack</strong>, <strong>Product Hunt</strong>, <strong>Patreon</strong>, and <strong>Skool</strong>. Built without headless browsers, with Pay-Per-Event pricing (platform usage included) and <code>KeyValueStore</code> Incremental Delta Mode.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/AjengAyu89/creator-b2b-mcp-scrapers">View GitHub Hub</a>
+        <a class="btn" href="https://apify.com/ajengayu89">Apify Store Profile</a>
+        <a class="btn" href="./llms.txt">llms.txt</a>
+      </div>
+    </header>
+
+    <h2>4 Live Actors &amp; Remote MCP Endpoints</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3>Substack Newsletters, Posts &amp; Leads</h3>
+          <p>Substack to Markdown scraper API (~0.53s). Supports custom domains (<code>lennysnewsletter.com</code>), clean <code>bodyMarkdown</code> for RAG, <code>outboundDomains</code> sponsor links, and <code>/about</code> emails.</p>
+          <div class="price">$1.50 / 1,000 items · $0.005 start</div>
+        </div>
+        <div>
+          <div class="mcp-box" id="mcp-substack">https://ajengayu89--substack-intelligence-scraper.apify.actor/mcp</div>
+          <div class="card-actions">
+            <a class="btn" href="https://apify.com/ajengayu89/substack-intelligence-scraper">Apify Store</a>
+            <button class="copy-btn" onclick="copyMcp('mcp-substack', this)">Copy MCP URL</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>Product Hunt Launches &amp; Startup Leads</h3>
+          <p>GraphQL + 1-hop website contact enrichment. Extracts <code>votesCount</code>, <code>launchDayScore</code>, <code>tractionScore</code>, <code>outreachReady</code>, resolved <code>websiteUrl</code>, and founder emails.</p>
+          <div class="price">$2.50 / 1,000 items + $0.50 / 1K enriched</div>
+        </div>
+        <div>
+          <div class="mcp-box" id="mcp-ph">https://ajengayu89--producthunt-intelligence-scraper.apify.actor/mcp</div>
+          <div class="card-actions">
+            <a class="btn" href="https://apify.com/ajengayu89/producthunt-intelligence-scraper">Apify Store</a>
+            <button class="copy-btn" onclick="copyMcp('mcp-ph', this)">Copy MCP URL</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>Patreon Creator &amp; Revenue Intelligence</h3>
+          <p>Cookie-free JSON:API scraper (~0.78s). Outputs <code>estimatedMonthlyRevenueUsd</code>, <code>paidConversionRate</code>, membership tiers, public posts, and sponsorship contacts.</p>
+          <div class="price">$3.50 / 1,000 items · $0.005 start</div>
+        </div>
+        <div>
+          <div class="mcp-box" id="mcp-patreon">https://ajengayu89--patreon-intelligence-scraper.apify.actor/mcp</div>
+          <div class="card-actions">
+            <a class="btn" href="https://apify.com/ajengayu89/patreon-intelligence-scraper">Apify Store</a>
+            <button class="copy-btn" onclick="copyMcp('mcp-patreon', this)">Copy MCP URL</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>Skool Community &amp; MRR Scraper</h3>
+          <p><code>got-scraping</code> + <code>__NEXT_DATA__</code> extraction. Returns <code>monthlyPriceUsd</code>, <code>estimatedMrrMin</code>, member counts, and 1-hop enriched B2B owner contacts.</p>
+          <div class="price">$2.00 / 1,000 items + $0.50 / 1K enriched</div>
+        </div>
+        <div>
+          <div class="mcp-box" id="mcp-skool">https://ajengayu89--skool-intelligence-scraper.apify.actor/mcp</div>
+          <div class="card-actions">
+            <a class="btn" href="https://apify.com/ajengayu89/skool-intelligence-scraper">Apify Store</a>
+            <button class="copy-btn" onclick="copyMcp('mcp-skool', this)">Copy MCP URL</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <h2>Claude Desktop &amp; Cursor MCP Config</h2>
+    <pre id="mcp-json">{
+  "mcpServers": {
+    "substack-intelligence": {
+      "url": "https://ajengayu89--substack-intelligence-scraper.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer &lt;YOUR_APIFY_TOKEN&gt;" }
+    },
+    "producthunt-intelligence": {
+      "url": "https://ajengayu89--producthunt-intelligence-scraper.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer &lt;YOUR_APIFY_TOKEN&gt;" }
+    },
+    "patreon-intelligence": {
+      "url": "https://ajengayu89--patreon-intelligence-scraper.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer &lt;YOUR_APIFY_TOKEN&gt;" }
+    },
+    "skool-intelligence": {
+      "url": "https://ajengayu89--skool-intelligence-scraper.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer &lt;YOUR_APIFY_TOKEN&gt;" }
+    }
+  }
+}</pre>
+    <div style="margin-top: 12px;">
+      <button class="copy-btn" onclick="copyMcp('mcp-json', this)">Copy Full MCP Config</button>
+    </div>
+
+    <h2>Free n8n Workflow Templates &amp; Technical Guides</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Resource</th>
+          <th>Target Workflow / Use Case</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>n8n Template: Product Hunt Daily Leads</td>
+          <td>Daily Schedule → GraphQL + 1-hop enrichment → <code>outreachReady</code> filter → Google Sheets</td>
+          <td><a href="https://github.com/AjengAyu89/creator-b2b-mcp-scrapers/blob/main/n8n-workflows/producthunt-daily-startup-leads-to-sheets.json">Download JSON</a></td>
+        </tr>
+        <tr>
+          <td>n8n Template: Substack RAG &amp; Sponsors</td>
+          <td>Substack custom domains → clean <code>bodyMarkdown</code> + <code>outboundDomains</code> → Google Sheets</td>
+          <td><a href="https://github.com/AjengAyu89/creator-b2b-mcp-scrapers/blob/main/n8n-workflows/substack-rag-and-sponsor-tracker.json">Download JSON</a></td>
+        </tr>
+        <tr>
+          <td>Guide: Substack to Markdown RAG API</td>
+          <td>Extracting clean Markdown &amp; sponsor domains without headless browsers</td>
+          <td><a href="https://github.com/AjengAyu89/creator-b2b-mcp-scrapers/blob/main/docs/guides/substack-markdown-rag-api.md">Read Guide</a></td>
+        </tr>
+        <tr>
+          <td>Guide: Product Hunt Daily Startup Leads</td>
+          <td>Automating daily Product Hunt leads &amp; founder emails into n8n</td>
+          <td><a href="https://github.com/AjengAyu89/creator-b2b-mcp-scrapers/blob/main/docs/guides/product-hunt-daily-startup-leads.md">Read Guide</a></td>
+        </tr>
+        <tr>
+          <td>Guide: Skool &amp; Patreon Creator Leads</td>
+          <td>Finding paid Skool communities &amp; Patreon creators by estimated MRR/revenue</td>
+          <td><a href="https://github.com/AjengAyu89/creator-b2b-mcp-scrapers/blob/main/docs/guides/skool-patreon-creator-leads.md">Read Guide</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer>
+      <span>MIT License · Built by <a href="https://github.com/AjengAyu89">AjengAyu89</a></span>
+      <span><a href="./sitemap.xml">sitemap.xml</a> · <a href="./robots.txt">robots.txt</a> · <a href="./llms.txt">llms.txt</a></span>
+    </footer>
+  </div>
+
+  <script>
+    function copyMcp(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => { btn.innerText = orig; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>

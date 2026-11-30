@@ -4,6 +4,12 @@ A collection of 4 cookie-free, HTTP-first [Apify](https://apify.com/) Actors and
 
 Built without headless browsers (no Playwright/Puppeteer overhead), using **Pay-Per-Event (PPE)** pricing (platform usage included, `$0.005` Actor start), **Incremental Delta Mode** (`KeyValueStore` diffing for scheduled pipelines), and native **`/mcp` Streamable HTTP** endpoints for Claude Desktop, Cursor, and n8n.
 
+- **Interactive Landing Page & MCP Copy Hub:** [https://ajengayu89.github.io/creator-b2b-mcp-scrapers/](https://ajengayu89.github.io/creator-b2b-mcp-scrapers/)
+- **Use-Case Guides:**
+  - [Substack to Markdown Scraper API for AI/RAG Pipelines](./docs/guides/substack-markdown-rag-api.md)
+  - [Automate Daily Product Hunt Startup Leads & Founder Emails into Google Sheets (n8n)](./docs/guides/product-hunt-daily-startup-leads.md)
+  - [Finding High-MRR Skool Communities & Patreon Creators (HTTP-First APIs)](./docs/guides/skool-patreon-creator-leads.md)
+
 ---
 
 ## Quick Comparison

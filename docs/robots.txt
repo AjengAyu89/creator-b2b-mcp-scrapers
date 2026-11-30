@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ajengayu89.github.io/creator-b2b-mcp-scrapers/sitemap.xml
