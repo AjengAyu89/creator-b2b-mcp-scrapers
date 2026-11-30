@@ -1,5 +1,7 @@
 # Apify Creator Economy & B2B Intelligence Suite (HTTP-First + MCP)
 
+[![Creator & B2B Intelligence MCP connector](https://glama.ai/mcp/connectors/actor.apify.ajengayu89--substack-intelligence-scraper/creator-and-b2b-intelligence-mcp-apify/badges/score.svg)](https://glama.ai/mcp/connectors/actor.apify.ajengayu89--substack-intelligence-scraper/creator-and-b2b-intelligence-mcp-apify)
+
 A collection of 4 cookie-free, HTTP-first [Apify](https://apify.com/) Actors and Standby **Model Context Protocol (MCP)** servers for B2B lead generation, Creator Economy revenue intelligence, and AI/RAG pipelines.
 
 Built without headless browsers (no Playwright/Puppeteer overhead), using **Pay-Per-Event (PPE)** pricing (platform usage included, `$0.005` Actor start), **Incremental Delta Mode** (`KeyValueStore` diffing for scheduled pipelines), and native **`/mcp` Streamable HTTP** endpoints for Claude Desktop, Cursor, and n8n.
