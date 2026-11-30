@@ -52,7 +52,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"mode\": \"leaderboard\",\n  \"period\": \"daily\",\n  \"maxItems\": 30,\n  \"enrichStartupContacts\": true,\n  \"incrementalMode\": true,\n  \"stateKey\": \"ph-delta-state\",\n  \"proxyConfiguration\": {\n    \"useApifyProxy\": true\n  }\n}",
+        "jsonBody": "={\n  \"mode\": \"leaderboard\",\n  \"period\": \"daily\",\n  \"maxItems\": 30,\n  \"enrichStartupContacts\": true,\n  \"incrementalMode\": true,\n  \"deltaStateName\": \"ph-delta-state\",\n  \"proxyConfiguration\": {\n    \"useApifyProxy\": true\n  }\n}",
         "options": {
           "timeout": 120000
         }

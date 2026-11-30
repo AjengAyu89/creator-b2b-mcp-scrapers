@@ -60,7 +60,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"mode\": \"all\",\n  \"targets\": [\n    \"https://www.lennysnewsletter.com\",\n    \"AI\"\n  ],\n  \"maxItems\": 25,\n  \"includeMarkdown\": true,\n  \"onlyFree\": false,\n  \"enrichContacts\": true,\n  \"incrementalMode\": true,\n  \"stateKey\": \"substack-delta-state\"\n}",
+        "jsonBody": "={\n  \"mode\": \"all\",\n  \"targets\": [\n    \"https://www.lennysnewsletter.com\",\n    \"AI\"\n  ],\n  \"maxItems\": 25,\n  \"includeMarkdown\": true,\n  \"onlyFree\": false,\n  \"enrichContacts\": true,\n  \"incrementalMode\": true,\n  \"deltaStateName\": \"substack-delta-state\"\n}",
         "options": {
           "timeout": 120000
         }
